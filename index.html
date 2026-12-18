@@ -333,11 +333,18 @@
           <span>GitHub</span>
         </a>
 
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.08] text-sm text-zinc-300 hover:text-white transition" data-cursor="button" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/phietrosolonoliveira/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.08] text-sm text-zinc-300 hover:text-white transition" data-cursor="button" aria-label="LinkedIn">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM8 19H5V8h3v11zM6.5 6.732c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zM20 19h-3v-5.604c0-3.368-4-3.113-4 0V19h-3V8h3v1.765c1.396-2.586 7-2.777 7 2.476V19z"/>
           </svg>
           <span>LinkedIn</span>
+        </a>
+
+        <a id="cv-download-btn" href="cv-pt.pdf" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.08] text-sm text-zinc-300 hover:text-white transition" data-cursor="button">
+          <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span data-i18n="hero.cv">Baixar CV</span>
         </a>
       </div>
 
@@ -723,6 +730,7 @@
         'hero.badge': 'Disponível para oportunidades & projetos',
         'hero.subtitle': 'Engenheiro de software focado em backends resilientes, modelagem relacional e arquitetura limpa — transformando ideias em sistemas reais com Java, .NET, Oracle/SQL e DevOps.',
         'hero.cta': 'Vamos conversar',
+        'hero.cv': 'Baixar CV',
         'spec.focus': 'Foco',
         'spec.projects': 'Projetos',
         'spec.projectsVal': '3 (2 finalizados · 1 ativo)',
@@ -776,6 +784,7 @@
         'hero.badge': 'Available for opportunities & projects',
         'hero.subtitle': 'Software engineer focused on resilient backends, relational modeling, and clean architecture — building real-world systems with Java, .NET, Oracle/SQL, and DevOps.',
         'hero.cta': "Let's talk",
+        'hero.cv': 'Download CV',
         'spec.focus': 'Focus',
         'spec.projects': 'Projects',
         'spec.projectsVal': '3 (2 completed · 1 active)',
@@ -874,18 +883,18 @@
     };
 
     const certs = [
-      { title: 'Desenvolvimento e Design de Interfaces', year: '2024', key: 'FIAP-CERT-01', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="7" width="22" height="18" rx="3"/><path d="M5 12h22" class="svg-blink"/><circle cx="11" cy="19" r="2.5" class="svg-float"/></svg>` },
-      { title: 'Programação e Fundamentos Java', year: '2024', key: 'FIAP-CERT-02', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="10" class="svg-dash"/><path d="M12 16l3 3 5-6" class="svg-float"/></svg>` },
-      { title: 'Modelagem e Banco de Dados Oracle/SQL', year: '2024', key: 'FIAP-CERT-03', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="16" cy="9" rx="9" ry="3.5"/><path d="M7 9v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V9" class="svg-float"/><path d="M7 16v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-7"/></svg>` },
-      { title: 'Advanced Business Development with .NET', year: '2025', key: 'FIAP-CERT-04', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="16,5 26,10.5 26,21.5 16,27 6,21.5 6,10.5" class="svg-spin"/><circle cx="16" cy="16" r="2.5" fill="currentColor" class="svg-blink"/></svg>` },
-      { title: 'DevOps Tools & Cloud Computing', year: '2025', key: 'FIAP-CERT-05', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 22h14a4.5 4.5 0 0 0 .9-8.9A6.5 6.5 0 0 0 11 11.4 4.2 4.2 0 0 0 9 22Z" class="svg-float"/></svg>` },
-      { title: 'Compliance, Quality Assurance & Tests', year: '2025', key: 'FIAP-CERT-06', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 5l9 4.5v6c0 6-3.8 10-9 11-5.2-1-9-5-9-11v-6L16 5z"/><path d="M12 16l3 3 5-6" class="svg-blink"/></svg>` },
-      { title: 'Disruptive Architectures: IoT, IOB & GenAI', year: '2025', key: 'FIAP-CERT-07', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="4" class="svg-blink"/><circle cx="16" cy="16" r="10" class="svg-dash"/><path d="M16 6v4M16 22v4M6 16h4M22 16h4"/></svg>` },
+      { title: 'Agentes Autônomos (Agentic AI)', key: 'b226f48b4b5a9de0c30817abf442cce9', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="4" class="svg-blink"/><circle cx="16" cy="16" r="10" class="svg-dash"/><path d="M16 6v4M16 22v4M6 16h4M22 16h4"/></svg>` },
+      { title: 'Algoritmos: Aprenda a programar', key: '7754f19055b6984171cf35d5e640798d', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="7" width="22" height="18" rx="3"/><path d="M11 13l3 3-3 3M16 19h5" class="svg-blink"/></svg>` },
+      { title: 'Big Data & Analytics', key: '41186014c8e8cff9b341426c9567d4d3', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="16" cy="9" rx="9" ry="3.5"/><path d="M7 9v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V9" class="svg-float"/><path d="M7 16v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-7"/></svg>` },
+      { title: 'Chatbots', key: 'b08759f55a02415e53a7140bd72f997a', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4v-4H10a3 3 0 0 1-3-3V9z"/><path d="M12 13h8M12 16.5h5" class="svg-blink"/></svg>` },
+      { title: 'Cloud Fundamentals, Administration and Solution Architect', key: '44ab8885db2b3d1cc0ccbc4e4912fd9d', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 22h14a4.5 4.5 0 0 0 .9-8.9A6.5 6.5 0 0 0 11 11.4 4.2 4.2 0 0 0 9 22Z" class="svg-float"/></svg>` },
+      { title: 'Formação Social e Sustentabilidade', key: '68101c15764aa9db6fbcd2334c5b7afc', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 5l9 4.5v6c0 6-3.8 10-9 11-5.2-1-9-5-9-11v-6L16 5z"/><path d="M12 16l3 3 5-6" class="svg-blink"/></svg>` },
+      { title: 'Java Development', key: '718d7f85365a7b7108e3a8864a8abbc0', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="10" class="svg-dash"/><path d="M12 16l3 3 5-6" class="svg-float"/></svg>` },
     ];
 
     function renderCerts() {
       const container = document.getElementById('certs-list');
-      container.innerHTML = certs.map((c, idx) => `
+      container.innerHTML = certs.map((c) => `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 hover:bg-white/[0.025] transition" data-cursor="card">
           <div class="flex items-center gap-4">
             <div class="shrink-0 w-10 h-10 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center">
@@ -893,7 +902,7 @@
             </div>
             <div>
               <h3 class="text-sm font-medium text-zinc-100">${c.title}</h3>
-              <p class="text-xs font-mono text-zinc-500 mt-0.5">FIAP · ${c.year} · ${c.key}</p>
+              <p class="text-xs font-mono text-zinc-500 mt-0.5 break-all">FIAP · ${c.key}</p>
             </div>
           </div>
           <div class="flex items-center gap-3 text-xs font-mono self-end sm:self-auto">
@@ -923,6 +932,8 @@
         const key = el.dataset.i18n;
         if (i18n[lang][key]) el.textContent = i18n[lang][key];
       });
+      const cvBtn = document.getElementById('cv-download-btn');
+      if (cvBtn) cvBtn.href = lang === 'pt' ? 'cv-pt.pdf' : 'cv-en.pdf';
       renderCerts();
     }
 
