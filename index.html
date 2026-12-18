@@ -43,7 +43,7 @@
       --text: #F4F4F5;
       --muted: #A1A1AA;
       --accent-green: #22c55e;
-      --accent-red: #ef4444;
+      --accent-coral: #e11d48;
     }
 
     * { box-sizing: border-box; }
@@ -56,7 +56,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle noise grain overlay */
     .noise-overlay {
       position: fixed;
       inset: 0;
@@ -66,7 +65,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Top 1.5px reading progress bar */
     #reading-progress {
       position: fixed;
       top: 0;
@@ -78,7 +76,6 @@
       transition: width 0.08s linear;
     }
 
-    /* Desktop interactive mouse FX */
     #cursor-aura {
       position: fixed;
       top: 0;
@@ -130,7 +127,6 @@
       z-index: 3;
     }
 
-    /* Kinetic metallic shimmer headline */
     .metallic-text {
       background: linear-gradient(110deg, #ffffff 15%, #a1a1aa 42%, #ffffff 55%, #d4d4d8 80%, #ffffff 100%);
       background-size: 220% auto;
@@ -143,7 +139,6 @@
       to { background-position: 220% center; }
     }
 
-    /* Pulsing dots */
     @keyframes pulseDot {
       0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
       50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
@@ -153,55 +148,125 @@
       animation: pulseDot 2.2s infinite;
     }
 
-    @keyframes pulseDotRed {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
-      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    @keyframes pulseDotCoral {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
     }
-    .dot-red {
-      background: #ef4444;
-      animation: pulseDotRed 1.8s infinite;
+    .dot-coral {
+      background: #e11d48;
+      animation: pulseDotCoral 2s infinite;
     }
 
-    /* Progress bar shimmer */
-    .progress-shimmer {
+    .progress-bar-fill {
+      width: 0%;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
       overflow: hidden;
+    }
+    .progress-bar-fill.is-animated {
+      width: 58%;
     }
     .progress-shimmer::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
       transform: translateX(-100%);
-      animation: barShimmer 2.4s infinite;
+      animation: barShimmer 3s infinite;
     }
     @keyframes barShimmer {
       to { transform: translateX(100%); }
     }
 
-    /* Featured card subtle border beam */
+    .progress-ruler-tip {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 2px;
+      height: 12px;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 9999px;
+    }
+
+    .section-beam {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+    .section-beam::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .section-beam.is-active::after {
+      opacity: 1;
+      animation: beamSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes beamSweep {
+      0% { left: -35%; }
+      100% { left: 100%; }
+    }
+
+    .editorial-underline {
+      position: relative;
+    }
+    .editorial-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.7;
+    }
+    .editorial-underline:hover::after {
+      transform: scaleX(1);
+    }
+
     .featured-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(24,24,27,0.75) 0%, rgba(17,17,19,0.92) 100%);
+      background: linear-gradient(180deg, rgba(24,24,27,0.82) 0%, rgba(17,17,19,0.94) 100%);
       border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
     .featured-card:hover {
+      transform: translateY(-2px);
       border-color: rgba(34,197,94,0.38);
-      box-shadow: 0 20px 50px -24px rgba(34,197,94,0.18);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 20px 50px -24px rgba(34,197,94,0.18);
     }
 
     .editorial-card {
-      background: rgba(17,17,19,0.78);
+      position: relative;
+      background: rgba(17,17,19,0.8);
       border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
       transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
     }
     .editorial-card:hover {
+      transform: translateY(-2px);
       border-color: rgba(255,255,255,0.2);
-      background: rgba(24,24,27,0.82);
+      background: rgba(24,24,27,0.84);
     }
 
-    /* Reveal animation on scroll */
+    .tech-card:hover {
+      background: radial-gradient(280px circle at 0% 0%, rgba(255,255,255,0.07), rgba(24,24,27,0.88) 70%);
+      border-top-color: rgba(255,255,255,0.34);
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -212,7 +277,6 @@
       transform: translateY(0);
     }
 
-    /* SVG micro-animations */
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes floatY {
       0%, 100% { transform: translateY(0px); }
@@ -232,7 +296,6 @@
     .tech-card:hover .svg-spin { animation-duration: 3.5s; }
     .tech-card:hover .svg-dash { animation-duration: 0.9s; }
 
-    /* Modal transitions */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -250,14 +313,14 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Disable custom cursor on touch/mobile & reduced motion */
     @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-      #cursor-aura, #cursor-ring, #spark-canvas { display: none !important; }
+      #cursor-aura, #cursor-ring, #spark-canvas, #hero-grid-canvas { display: none !important; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .metallic-text, .svg-spin, .svg-float, .svg-dash, .svg-blink, .progress-shimmer::after, .dot-green, .dot-red {
+      .metallic-text, .svg-spin, .svg-float, .svg-dash, .svg-blink, .progress-shimmer::after, .dot-green, .dot-coral, .section-beam::after {
         animation: none !important;
       }
+      .progress-bar-fill { width: 58% !important; transition: none !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -278,10 +341,10 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
-        <a href="#stack" class="hover:text-white transition" data-i18n="nav.stack" data-cursor="button">Tecnologias</a>
-        <a href="#projetos" class="hover:text-white transition" data-i18n="nav.projects" data-cursor="button">Projetos</a>
-        <a href="#certificacoes" class="hover:text-white transition" data-i18n="nav.certs" data-cursor="button">Certificações</a>
-        <a href="#contato" class="hover:text-white transition" data-i18n="nav.contact" data-cursor="button">Contato</a>
+        <a href="#stack" class="editorial-underline hover:text-white transition" data-i18n="nav.stack" data-cursor="button">Tecnologias</a>
+        <a href="#projetos" class="editorial-underline hover:text-white transition" data-i18n="nav.projects" data-cursor="button">Projetos</a>
+        <a href="#certificacoes" class="editorial-underline hover:text-white transition" data-i18n="nav.certs" data-cursor="button">Certificações</a>
+        <a href="#contato" class="editorial-underline hover:text-white transition" data-i18n="nav.contact" data-cursor="button">Contato</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -290,7 +353,7 @@
           <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-zinc-300">⌘K</kbd>
         </button>
 
-        <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-xs font-mono text-zinc-300 transition" data-cursor="button">
+        <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-xs font-mono text-zinc-300 transition" data-cursor="button" aria-label="Switch language to English">
           EN
         </button>
       </div>
@@ -299,78 +362,96 @@
 
   <main id="top" class="relative z-10 max-w-5xl mx-auto px-5">
     <!-- Hero Section -->
-    <section class="pt-20 pb-20 md:pt-28 md:pb-24 border-b border-white/[0.06]">
-      <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs font-mono text-zinc-300 mb-7">
-        <span class="w-2 h-2 rounded-full dot-green"></span>
-        <span data-i18n="hero.badge">Disponível para oportunidades & projetos</span>
-      </div>
+    <section class="relative pt-20 pb-20 md:pt-28 md:pb-24 overflow-hidden">
+      <canvas id="hero-grid-canvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-65" aria-hidden="true"></canvas>
 
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.08] metallic-text max-w-3xl">
-        Phietro Solon Oliveira
-      </h1>
-
-      <p class="mt-5 text-lg sm:text-xl text-zinc-400 max-w-2xl leading-relaxed" data-i18n="hero.subtitle">
-        Engenheiro de software focado em backends resilientes, modelagem relacional e arquitetura limpa — transformando ideias em sistemas reais com Java, .NET, Oracle/SQL e DevOps.
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="#contato" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-zinc-950 font-medium text-sm hover:bg-zinc-200 transition" data-i18n="hero.cta" data-cursor="button">
-          Vamos conversar
-        </a>
-
-        <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.07] text-sm font-mono text-zinc-200 transition" data-cursor="button">
-          <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span id="copy-email-label">negociosphietro@gmail.com</span>
-        </button>
-
-        <a href="https://github.com/PhietroSolonoo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.08] text-sm text-zinc-300 hover:text-white transition" data-cursor="button" aria-label="GitHub">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.08] text-sm text-zinc-300 hover:text-white transition" data-cursor="button" aria-label="LinkedIn">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM8 19H5V8h3v11zM6.5 6.732c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zM20 19h-3v-5.604c0-3.368-4-3.113-4 0V19h-3V8h3v1.765c1.396-2.586 7-2.777 7 2.476V19z"/>
-          </svg>
-          <span>LinkedIn</span>
-        </a>
-      </div>
-
-      <!-- Quick Specs -->
-      <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-white/[0.06]">
-        <div>
-          <div class="text-xs font-mono text-zinc-500 uppercase tracking-wider" data-i18n="spec.focus">Foco</div>
-          <div class="mt-1 text-sm font-medium text-zinc-200">Backend & Cloud</div>
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs font-mono text-zinc-300 mb-7">
+          <span class="w-2 h-2 rounded-full dot-green"></span>
+          <span data-i18n="hero.badge">Disponível para oportunidades & projetos</span>
         </div>
-        <div>
-          <div class="text-xs font-mono text-zinc-500 uppercase tracking-wider" data-i18n="spec.projects">Projetos</div>
-          <div class="mt-1 text-sm font-medium text-zinc-200" data-i18n="spec.projectsVal">3 (2 finalizados · 1 ativo)</div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.08] metallic-text max-w-3xl">
+          Phietro Solon Oliveira
+        </h1>
+
+        <p class="mt-5 text-lg sm:text-xl text-zinc-400 max-w-2xl leading-relaxed" data-i18n="hero.subtitle">
+          Engenheiro de software focado em backends resilientes, modelagem relacional e arquitetura limpa, transformando ideias em sistemas reais com Java, .NET, Oracle/SQL e DevOps.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#contato" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-zinc-950 font-medium text-sm hover:bg-zinc-200 transition" data-i18n="hero.cta" data-cursor="button">
+            Vamos conversar
+          </a>
+
+          <button id="copy-email-btn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.07] text-sm font-mono text-zinc-200 transition" data-cursor="button">
+            <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-email-label">negociosphietro@gmail.com</span>
+          </button>
+
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <a href="https://github.com/PhietroSolonoo" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.08] text-sm text-zinc-300 hover:text-white transition" data-cursor="button" aria-label="GitHub">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/phietrosolonoliveira/" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-white/12 bg-white/[0.03] hover:bg-white/[0.08] text-sm text-zinc-300 hover:text-white transition" data-cursor="button" aria-label="LinkedIn">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM8 19H5V8h3v11zM6.5 6.732c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zM20 19h-3v-5.604c0-3.368-4-3.113-4 0V19h-3V8h3v1.765c1.396-2.586 7-2.777 7 2.476V19z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a id="cv-download-btn" href="cv-pt.pdf" download="Phietro-Solon-Oliveira-CV-PT.pdf" class="group/cv shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-white/25 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/40 text-sm font-medium text-white transition" data-cursor="button">
+              <svg class="w-4 h-4 text-zinc-200 transition-transform duration-200 group-hover/cv:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span data-i18n="hero.cv">Baixar CV</span>
+            </a>
+          </div>
         </div>
-        <div>
-          <div class="text-xs font-mono text-zinc-500 uppercase tracking-wider" data-i18n="spec.certs">Certificações</div>
-          <div class="mt-1 text-sm font-medium text-zinc-200">7 · FIAP</div>
+
+        <!-- Quick Specs -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-8 border-t border-white/[0.06] tabular-nums">
+          <div class="rounded-lg px-2.5 py-2 border border-transparent hover:border-white/[0.08] hover:bg-white/[0.02] transition">
+            <div class="text-xs font-mono text-zinc-500 uppercase tracking-wider" data-i18n="spec.focus">Foco</div>
+            <div class="mt-1 text-sm font-medium text-zinc-200">Backend & Cloud</div>
+          </div>
+          <div class="rounded-lg px-2.5 py-2 border border-transparent hover:border-white/[0.08] hover:bg-white/[0.02] transition">
+            <div class="text-xs font-mono text-zinc-500 uppercase tracking-wider" data-i18n="spec.projects">Projetos</div>
+            <div class="mt-1 text-sm font-medium text-zinc-200" data-i18n="spec.projectsVal">3 (2 finalizados · 1 ativo)</div>
+          </div>
+          <div class="rounded-lg px-2.5 py-2 border border-transparent hover:border-white/[0.08] hover:bg-white/[0.02] transition">
+            <div class="text-xs font-mono text-zinc-500 uppercase tracking-wider" data-i18n="spec.certs">Certificações</div>
+            <div class="mt-1 text-sm font-medium text-zinc-200">7 · FIAP</div>
+          </div>
+          <div class="rounded-lg px-2.5 py-2 border border-transparent hover:border-white/[0.08] hover:bg-white/[0.02] transition">
+            <div class="text-xs font-mono text-zinc-500 uppercase tracking-wider" data-i18n="spec.location">Base</div>
+            <div class="mt-1 text-sm font-medium text-zinc-200">São Paulo, BR</div>
+          </div>
         </div>
-        <div>
-          <div class="text-xs font-mono text-zinc-500 uppercase tracking-wider" data-i18n="spec.location">Base</div>
-          <div class="mt-1 text-sm font-medium text-zinc-200">São Paulo, BR</div>
-        </div>
+
+        <p class="mt-4 text-xs font-mono text-zinc-500" data-i18n="hero.context">
+          Engenharia de Software (FIAP) · Arquitetura em camadas, SQL/Oracle e entrega contínua.
+        </p>
       </div>
     </section>
 
+    <div class="section-beam reveal-beam"></div>
+
     <!-- Stack / 6 Technology Cards -->
-    <section id="stack" class="py-20 border-b border-white/[0.06]">
+    <section id="stack" class="py-24 md:py-28">
       <div class="mb-10 reveal">
         <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500" data-i18n="stack.eyebrow">01 · Frentes Tecnológicas</p>
         <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white" data-i18n="stack.title">Stack & Fundamentos</h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Card 1: Java & Spring Boot -->
         <article class="tech-card editorial-card rounded-xl p-5 reveal" data-cursor="card">
           <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center mb-4">
             <svg class="w-5 h-5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -382,7 +463,6 @@
           <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed" data-i18n="tech.java">APIs RESTful, JPA/Hibernate, Bean Validation, arquitetura em camadas e Gradle/Maven.</p>
         </article>
 
-        <!-- Card 2: .NET & C# -->
         <article class="tech-card editorial-card rounded-xl p-5 reveal" data-cursor="card">
           <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center mb-4">
             <svg class="w-5 h-5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -394,7 +474,6 @@
           <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed" data-i18n="tech.dotnet">Web APIs modernas, Entity Framework Core, DTOs, Swagger e integração entre serviços.</p>
         </article>
 
-        <!-- Card 3: Oracle & SQL -->
         <article class="tech-card editorial-card rounded-xl p-5 reveal" data-cursor="card">
           <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center mb-4">
             <svg class="w-5 h-5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -407,7 +486,6 @@
           <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed" data-i18n="tech.db">Modelagem ER/DER normalizada, PL/SQL, integridade referencial e bancos relacionais/não relacionais.</p>
         </article>
 
-        <!-- Card 4: DevOps & Cloud -->
         <article class="tech-card editorial-card rounded-xl p-5 reveal" data-cursor="card">
           <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center mb-4">
             <svg class="w-5 h-5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -419,7 +497,6 @@
           <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed" data-i18n="tech.devops">Containers Docker, pipelines CI/CD, deploy em Azure, Vercel e versionamento limpo com Git.</p>
         </article>
 
-        <!-- Card 5: Mobile & Frontend -->
         <article class="tech-card editorial-card rounded-xl p-5 reveal" data-cursor="card">
           <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center mb-4">
             <svg class="w-5 h-5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -431,7 +508,6 @@
           <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed" data-i18n="tech.front">Interfaces responsivas com HTML5, Tailwind CSS, JavaScript moderno e apps mobile integrados.</p>
         </article>
 
-        <!-- Card 6: QA & Arquitetura -->
         <article class="tech-card editorial-card rounded-xl p-5 reveal" data-cursor="card">
           <div class="w-10 h-10 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center mb-4">
             <svg class="w-5 h-5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -445,15 +521,17 @@
       </div>
     </section>
 
+    <div class="section-beam reveal-beam"></div>
+
     <!-- Projects Section (3 Unified Projects) -->
-    <section id="projetos" class="py-20 border-b border-white/[0.06]">
+    <section id="projetos" class="py-24 md:py-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
         <div>
           <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500" data-i18n="proj.eyebrow">02 · Projetos</p>
           <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white" data-i18n="proj.title">Trabalhos em Destaque</h2>
         </div>
 
-        <div class="inline-flex p-1 rounded-lg border border-white/10 bg-white/[0.02] text-xs font-mono">
+        <div class="inline-flex p-1 rounded-lg border border-white/10 bg-white/[0.02] text-xs font-mono tabular-nums">
           <button type="button" class="filter-btn px-3 py-1.5 rounded-md bg-white text-zinc-950 font-medium transition" data-filter="all" data-i18n="filter.all" data-cursor="button">Todos (3)</button>
           <button type="button" class="filter-btn px-3 py-1.5 rounded-md text-zinc-400 hover:text-white transition" data-filter="completed" data-i18n="filter.done" data-cursor="button">Finalizados (2)</button>
           <button type="button" class="filter-btn px-3 py-1.5 rounded-md text-zinc-400 hover:text-white transition" data-filter="progress" data-i18n="filter.wip" data-cursor="button">Em andamento (1)</button>
@@ -461,14 +539,17 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="projects-grid">
-        <!-- 01 Featured: EscolaPlus (unified with Boletim Plus) -->
+        <!-- 01 Featured: EscolaPlus -->
         <article class="project-card featured-card rounded-2xl p-6 md:col-span-2 reveal" data-status="completed" data-slug="escolaplus" data-cursor="card">
           <div class="flex items-center justify-between gap-3 mb-4">
-            <span class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400">
-              <span class="w-2 h-2 rounded-full dot-green"></span>
-              <span data-i18n="status.done">Finalizado</span>
-            </span>
-            <span class="text-xs font-mono text-zinc-500">01</span>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400">
+                <span class="w-2 h-2 rounded-full dot-green"></span>
+                <span data-i18n="status.done">Finalizado</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-md border border-white/10 bg-white/[0.03] text-[11px] font-mono text-zinc-400" data-i18n="p1.tag">Monorepo · APIs + DER</span>
+            </div>
+            <span class="text-xs font-mono text-zinc-500 tabular-nums">01</span>
           </div>
 
           <h3 class="text-xl sm:text-2xl font-semibold text-white tracking-tight">EscolaPlus</h3>
@@ -479,7 +560,7 @@
           <div class="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
             <p class="text-xs font-mono text-zinc-500">Java / Spring Boot · .NET API · Oracle / SQL · DevOps / Azure · Frontend</p>
             <div class="flex items-center gap-4 text-xs font-mono">
-              <button type="button" class="open-modal-btn text-white hover:text-zinc-300 transition" data-slug="escolaplus" data-i18n="proj.details" data-cursor="button">Ver detalhes →</button>
+              <button type="button" class="open-modal-btn editorial-underline text-white hover:text-zinc-300 transition" data-slug="escolaplus" data-i18n="proj.details" data-cursor="button">Ver detalhes →</button>
               <a href="https://github.com/PhietroSolonoo/BoletimPlus-Projetos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition" data-cursor="button">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 <span>GitHub ↗</span>
@@ -496,7 +577,7 @@
                 <span class="w-2 h-2 rounded-full dot-green"></span>
                 <span data-i18n="status.done">Finalizado</span>
               </span>
-              <span class="text-xs font-mono text-zinc-500">02</span>
+              <span class="text-xs font-mono text-zinc-500 tabular-nums">02</span>
             </div>
 
             <h3 class="text-xl font-semibold text-white tracking-tight">ClyvoVet</h3>
@@ -508,7 +589,7 @@
           <div class="mt-6 pt-5 border-t border-white/[0.08]">
             <p class="text-xs font-mono text-zinc-500 mb-4">.NET · Java · Mobile · Oracle / SQL · DevOps · AI/IoT · QA</p>
             <div class="flex items-center justify-between gap-3 text-xs font-mono">
-              <button type="button" class="open-modal-btn text-white hover:text-zinc-300 transition" data-slug="clyvovet" data-i18n="proj.details" data-cursor="button">Ver detalhes →</button>
+              <button type="button" class="open-modal-btn editorial-underline text-white hover:text-zinc-300 transition" data-slug="clyvovet" data-i18n="proj.details" data-cursor="button">Ver detalhes →</button>
               <a href="https://github.com/PhietroSolonoo/ClyvoVet-Projetos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition" data-cursor="button">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 <span>GitHub ↗</span>
@@ -521,11 +602,11 @@
         <article class="project-card editorial-card rounded-2xl p-6 flex flex-col justify-between reveal" data-status="progress" data-slug="pilates" data-cursor="card">
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="inline-flex items-center gap-2 text-xs font-mono text-red-400">
-                <span class="w-2 h-2 rounded-full dot-red"></span>
+              <span class="inline-flex items-center gap-2 text-xs font-mono text-rose-400 tabular-nums">
+                <span class="w-2 h-2 rounded-full dot-coral"></span>
                 <span data-i18n="status.wip">Em andamento · 58%</span>
               </span>
-              <span class="text-xs font-mono text-zinc-500">03</span>
+              <span class="text-xs font-mono text-zinc-500 tabular-nums">03</span>
             </div>
 
             <h3 class="text-xl font-semibold text-white tracking-tight">Pilates Studio Management System</h3>
@@ -533,14 +614,15 @@
               Sistema de gestão para estúdio de pilates com controle de alunos, agendamentos, turmas e acompanhamento financeiro em evolução contínua.
             </p>
 
-            <!-- Progress bar 58% -->
             <div class="mt-5">
-              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-1.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-1.5 tabular-nums">
                 <span data-i18n="p3.progressLabel">Progresso</span>
-                <span class="text-red-400">58%</span>
+                <span class="text-rose-400">58%</span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
-                <div class="h-full rounded-full bg-red-500 progress-shimmer" style="width: 58%;"></div>
+              <div class="w-full h-1.5 rounded-full bg-white/[0.07] overflow-visible relative">
+                <div class="progress-bar-fill progress-shimmer h-full rounded-full bg-[#e11d48] relative" data-progress-target="58">
+                  <span class="progress-ruler-tip" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
           </div>
@@ -548,7 +630,7 @@
           <div class="mt-6 pt-5 border-t border-white/[0.08]">
             <p class="text-xs font-mono text-zinc-500 mb-4">Full-Stack · REST API · SQL · Agendamento</p>
             <div class="flex items-center justify-between gap-3 text-xs font-mono">
-              <button type="button" class="open-modal-btn text-white hover:text-zinc-300 transition" data-slug="pilates" data-i18n="proj.details" data-cursor="button">Ver detalhes →</button>
+              <button type="button" class="open-modal-btn editorial-underline text-white hover:text-zinc-300 transition" data-slug="pilates" data-i18n="proj.details" data-cursor="button">Ver detalhes →</button>
               <a href="https://github.com/PhietroSolonoo/SkPilates" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition" data-cursor="button">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 <span>GitHub ↗</span>
@@ -559,20 +641,22 @@
       </div>
     </section>
 
+    <div class="section-beam reveal-beam"></div>
+
     <!-- 7 FIAP Certifications -->
-    <section id="certificacoes" class="py-20 border-b border-white/[0.06]">
+    <section id="certificacoes" class="py-24 md:py-28">
       <div class="mb-10 reveal">
         <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500" data-i18n="cert.eyebrow">03 · Formação & Credenciais</p>
         <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white" data-i18n="cert.title">Certificações da FIAP</h2>
       </div>
 
-      <div class="rounded-2xl border border-white/[0.08] bg-[#111113]/75 divide-y divide-white/[0.06] overflow-hidden reveal" id="certs-list">
-        <!-- Populated cleanly via JS with 32x32 animated SVGs -->
-      </div>
+      <div class="rounded-2xl border border-white/[0.08] bg-[#111113]/75 divide-y divide-white/[0.06] overflow-hidden reveal" id="certs-list"></div>
     </section>
 
+    <div class="section-beam reveal-beam"></div>
+
     <!-- Contact Section (Web3Forms Integrated) -->
-    <section id="contato" class="py-20">
+    <section id="contato" class="py-24 md:py-28">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start reveal">
         <div class="md:col-span-5">
           <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500" data-i18n="contact.eyebrow">04 · Contato</p>
@@ -594,28 +678,28 @@
         </div>
 
         <div class="md:col-span-7">
-          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="rounded-2xl border border-white/[0.08] bg-[#111113]/80 p-6 space-y-4">
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="rounded-2xl border border-white/[0.08] bg-[#111113]/80 p-6 space-y-5">
             <input type="hidden" name="access_key" value="2940f949-8644-4993-961f-ef7091e2cd36">
-            <input type="hidden" name="subject" value="Novo contato pelo Portfólio — Phietro Solon Oliveira">
+            <input type="hidden" name="subject" value="Novo contato pelo Portfólio, Phietro Solon Oliveira">
             <input type="hidden" name="from_name" value="Portfólio Phietro">
             <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
             <div>
-              <label for="name" class="block text-xs font-mono text-zinc-400 mb-1.5" data-i18n="form.name">Nome</label>
+              <label for="name" class="block text-xs font-mono text-zinc-400 mb-2" data-i18n="form.name">Nome</label>
               <input type="text" id="name" name="name" required placeholder="Seu nome"
-                class="w-full rounded-lg bg-zinc-900/70 border border-white/10 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-white/30 transition">
+                class="w-full rounded-lg bg-zinc-900/70 border border-white/10 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-white/45 focus:ring-2 focus:ring-white/15 transition-all duration-200">
             </div>
 
             <div>
-              <label for="email" class="block text-xs font-mono text-zinc-400 mb-1.5" data-i18n="form.email">E-mail</label>
+              <label for="email" class="block text-xs font-mono text-zinc-400 mb-2" data-i18n="form.email">E-mail</label>
               <input type="email" id="email" name="email" required placeholder="voce@exemplo.com"
-                class="w-full rounded-lg bg-zinc-900/70 border border-white/10 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-white/30 transition">
+                class="w-full rounded-lg bg-zinc-900/70 border border-white/10 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-white/45 focus:ring-2 focus:ring-white/15 transition-all duration-200">
             </div>
 
             <div>
-              <label for="message" class="block text-xs font-mono text-zinc-400 mb-1.5" data-i18n="form.message">Mensagem</label>
+              <label for="message" class="block text-xs font-mono text-zinc-400 mb-2" data-i18n="form.message">Mensagem</label>
               <textarea id="message" name="message" rows="4" required placeholder="Conte sobre a oportunidade ou projeto..."
-                class="w-full rounded-lg bg-zinc-900/70 border border-white/10 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-white/30 transition resize-none"></textarea>
+                class="w-full rounded-lg bg-zinc-900/70 border border-white/10 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-white/45 focus:ring-2 focus:ring-white/15 transition-all duration-200 resize-none"></textarea>
             </div>
 
             <button id="contact-submit" type="submit"
@@ -653,17 +737,17 @@
         </div>
       </div>
 
-      <!-- Media / DER Container -->
       <div id="modal-media" class="mt-5"></div>
 
-      <!-- Progress bar for Pilates -->
       <div id="modal-progress-wrap" class="mt-5 hidden">
-        <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-1.5">
+        <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-1.5 tabular-nums">
           <span id="modal-progress-label">Progresso</span>
-          <span class="text-red-400">58%</span>
+          <span class="text-rose-400">58%</span>
         </div>
-        <div class="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden">
-          <div class="h-full rounded-full bg-red-500 progress-shimmer" style="width: 58%;"></div>
+        <div class="w-full h-2 rounded-full bg-white/[0.07] overflow-visible relative">
+          <div id="modal-progress-bar" class="progress-bar-fill progress-shimmer h-full rounded-full bg-[#e11d48] relative">
+            <span class="progress-ruler-tip" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
 
@@ -711,7 +795,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // i18n dictionary
     let currentLang = 'pt';
     const i18n = {
       pt: {
@@ -721,8 +804,10 @@
         'nav.contact': 'Contato',
         'nav.search': 'Buscar',
         'hero.badge': 'Disponível para oportunidades & projetos',
-        'hero.subtitle': 'Engenheiro de software focado em backends resilientes, modelagem relacional e arquitetura limpa — transformando ideias em sistemas reais com Java, .NET, Oracle/SQL e DevOps.',
+        'hero.subtitle': 'Engenheiro de software focado em backends resilientes, modelagem relacional e arquitetura limpa, transformando ideias em sistemas reais com Java, .NET, Oracle/SQL e DevOps.',
         'hero.cta': 'Vamos conversar',
+        'hero.cv': 'Baixar CV',
+        'hero.context': 'Engenharia de Software (FIAP) · Arquitetura em camadas, SQL/Oracle e entrega contínua.',
         'spec.focus': 'Foco',
         'spec.projects': 'Projetos',
         'spec.projectsVal': '3 (2 finalizados · 1 ativo)',
@@ -743,6 +828,7 @@
         'filter.wip': 'Em andamento (1)',
         'status.done': 'Finalizado',
         'status.wip': 'Em andamento · 58%',
+        'p1.tag': 'Monorepo · APIs + DER',
         'p1.desc': 'Plataforma acadêmica modular que unifica o antigo Boletim Plus em um só ecossistema: APIs em Java/Spring Boot e .NET, modelagem Oracle/SQL normalizada, pipelines DevOps/Azure e interface web integrada.',
         'p2.desc': 'Monorepo completo de gerenciamento veterinário reunindo APIs .NET e Java, app mobile, modelagem Oracle/SQL, DevOps/Cloud, módulo AI/IoT e testes de qualidade (QA).',
         'p3.desc': 'Sistema de gestão para estúdio de pilates com controle de alunos, agendamentos, turmas e acompanhamento financeiro em evolução contínua.',
@@ -774,8 +860,10 @@
         'nav.contact': 'Contact',
         'nav.search': 'Search',
         'hero.badge': 'Available for opportunities & projects',
-        'hero.subtitle': 'Software engineer focused on resilient backends, relational modeling, and clean architecture — building real-world systems with Java, .NET, Oracle/SQL, and DevOps.',
+        'hero.subtitle': 'Software engineer focused on resilient backends, relational modeling, and clean architecture, building real-world systems with Java, .NET, Oracle/SQL, and DevOps.',
         'hero.cta': "Let's talk",
+        'hero.cv': 'Download CV',
+        'hero.context': 'Software Engineering (FIAP) · Layered architecture, SQL/Oracle, and continuous delivery.',
         'spec.focus': 'Focus',
         'spec.projects': 'Projects',
         'spec.projectsVal': '3 (2 completed · 1 active)',
@@ -796,6 +884,7 @@
         'filter.wip': 'In progress (1)',
         'status.done': 'Completed',
         'status.wip': 'In progress · 58%',
+        'p1.tag': 'Monorepo · APIs + ERD',
         'p1.desc': 'Modular academic platform unifying Boletim Plus into one ecosystem: Java/Spring Boot and .NET APIs, normalized Oracle/SQL schema, DevOps/Azure pipelines, and integrated web UI.',
         'p2.desc': 'Complete veterinary management monorepo combining .NET and Java APIs, mobile app, Oracle/SQL modeling, DevOps/Cloud, AI/IoT module, and QA tests.',
         'p3.desc': 'Pilates studio management system covering student records, scheduling, class management, and financial tracking in continuous development.',
@@ -828,7 +917,7 @@
         statusPt: '● Finalizado · FIAP · Projeto Unificado (inclui Boletim Plus)',
         statusEn: '● Completed · FIAP · Unified Project (includes Boletim Plus)',
         statusColor: 'text-emerald-400',
-        media: { src: 'DER-EscolaPlus.svg', captionPt: 'DER — EscolaPlus (clique para ampliar)', captionEn: 'ERD — EscolaPlus (click to expand)' },
+        media: { src: 'DER-EscolaPlus.svg', captionPt: 'DER, EscolaPlus (clique para ampliar)', captionEn: 'ERD, EscolaPlus (click to expand)' },
         descPt: 'Plataforma acadêmica modular que unifica o antigo Boletim Plus em um só ecossistema, consolidando serviços backend, modelagem de banco de dados e fluxos de entrega contínua.',
         descEn: 'Modular academic platform unifying Boletim Plus into a single ecosystem, consolidating backend services, database modeling, and continuous delivery workflows.',
         challengePt: 'Projetos acadêmicos fragmentados em múltiplas disciplinas dificultavam a visão integrada da arquitetura.',
@@ -844,7 +933,7 @@
         statusPt: '● Finalizado · FIAP · Monorepo',
         statusEn: '● Completed · FIAP · Monorepo',
         statusColor: 'text-emerald-400',
-        media: { src: 'DER-ClyvoVet.svg', captionPt: 'DER — ClyvoVet (clique para ampliar)', captionEn: 'ERD — ClyvoVet (click to expand)' },
+        media: { src: 'DER-ClyvoVet.svg', captionPt: 'DER, ClyvoVet (clique para ampliar)', captionEn: 'ERD, ClyvoVet (click to expand)' },
         descPt: 'Monorepo completo de gerenciamento veterinário reunindo 7 módulos técnicos: API .NET, API Java, app mobile, banco Oracle/SQL, DevOps/Cloud, AI/IoT e QA.',
         descEn: 'Complete veterinary management monorepo uniting 7 technical modules: .NET API, Java API, mobile app, Oracle/SQL database, DevOps/Cloud, AI/IoT, and QA.',
         challengePt: 'Integrar diferentes stacks e disciplinas mantendo consistência de domínio e integridade relacional.',
@@ -859,7 +948,7 @@
         title: 'Pilates Studio Management System',
         statusPt: '● Em andamento · 58%',
         statusEn: '● In progress · 58%',
-        statusColor: 'text-red-400',
+        statusColor: 'text-rose-400',
         media: null,
         descPt: 'Sistema de gestão para estúdio de pilates com foco em controle de alunos, agendamentos de aulas, gestão de turmas e acompanhamento financeiro.',
         descEn: 'Pilates studio management system focused on student records, class scheduling, session management, and financial tracking.',
@@ -874,31 +963,45 @@
     };
 
     const certs = [
-      { title: 'Desenvolvimento e Design de Interfaces', year: '2024', key: 'FIAP-CERT-01', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="7" width="22" height="18" rx="3"/><path d="M5 12h22" class="svg-blink"/><circle cx="11" cy="19" r="2.5" class="svg-float"/></svg>` },
-      { title: 'Programação e Fundamentos Java', year: '2024', key: 'FIAP-CERT-02', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="10" class="svg-dash"/><path d="M12 16l3 3 5-6" class="svg-float"/></svg>` },
-      { title: 'Modelagem e Banco de Dados Oracle/SQL', year: '2024', key: 'FIAP-CERT-03', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="16" cy="9" rx="9" ry="3.5"/><path d="M7 9v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V9" class="svg-float"/><path d="M7 16v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-7"/></svg>` },
-      { title: 'Advanced Business Development with .NET', year: '2025', key: 'FIAP-CERT-04', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="16,5 26,10.5 26,21.5 16,27 6,21.5 6,10.5" class="svg-spin"/><circle cx="16" cy="16" r="2.5" fill="currentColor" class="svg-blink"/></svg>` },
-      { title: 'DevOps Tools & Cloud Computing', year: '2025', key: 'FIAP-CERT-05', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 22h14a4.5 4.5 0 0 0 .9-8.9A6.5 6.5 0 0 0 11 11.4 4.2 4.2 0 0 0 9 22Z" class="svg-float"/></svg>` },
-      { title: 'Compliance, Quality Assurance & Tests', year: '2025', key: 'FIAP-CERT-06', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 5l9 4.5v6c0 6-3.8 10-9 11-5.2-1-9-5-9-11v-6L16 5z"/><path d="M12 16l3 3 5-6" class="svg-blink"/></svg>` },
-      { title: 'Disruptive Architectures: IoT, IOB & GenAI', year: '2025', key: 'FIAP-CERT-07', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="4" class="svg-blink"/><circle cx="16" cy="16" r="10" class="svg-dash"/><path d="M16 6v4M16 22v4M6 16h4M22 16h4"/></svg>` },
+      { title: 'Agentes Autônomos (Agentic AI)', key: 'b226f48b4b5a9de0c30817abf442cce9', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="4" class="svg-blink"/><circle cx="16" cy="16" r="10" class="svg-dash"/><path d="M16 6v4M16 22v4M6 16h4M22 16h4"/></svg>` },
+      { title: 'Algoritmos: Aprenda a programar', key: '7754f19055b6984171cf35d5e640798d', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="7" width="22" height="18" rx="3"/><path d="M11 13l3 3-3 3M16 19h5" class="svg-blink"/></svg>` },
+      { title: 'Big Data & Analytics', key: '41186014c8e8cff9b341426c9567d4d3', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="16" cy="9" rx="9" ry="3.5"/><path d="M7 9v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V9" class="svg-float"/><path d="M7 16v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-7"/></svg>` },
+      { title: 'Chatbots', key: 'b08759f55a02415e53a7140bd72f997a', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4v-4H10a3 3 0 0 1-3-3V9z"/><path d="M12 13h8M12 16.5h5" class="svg-blink"/></svg>` },
+      { title: 'Cloud Fundamentals, Administration and Solution Architect', key: '44ab8885db2b3d1cc0ccbc4e4912fd9d', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 22h14a4.5 4.5 0 0 0 .9-8.9A6.5 6.5 0 0 0 11 11.4 4.2 4.2 0 0 0 9 22Z" class="svg-float"/></svg>` },
+      { title: 'Formação Social e Sustentabilidade', key: '68101c15764aa9db6fbcd2334c5b7afc', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 5l9 4.5v6c0 6-3.8 10-9 11-5.2-1-9-5-9-11v-6L16 5z"/><path d="M12 16l3 3 5-6" class="svg-blink"/></svg>` },
+      { title: 'Java Development', key: '718d7f85365a7b7108e3a8864a8abbc0', svg: `<svg class="w-8 h-8 text-zinc-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="10" class="svg-dash"/><path d="M12 16l3 3 5-6" class="svg-float"/></svg>` },
     ];
+
+    function setCopiedState(el, copiedText, originalText) {
+      el.textContent = copiedText;
+      el.classList.add('text-emerald-400', 'border-emerald-500/40', 'bg-emerald-500/10');
+      setTimeout(() => {
+        el.textContent = originalText;
+        el.classList.remove('text-emerald-400', 'border-emerald-500/40', 'bg-emerald-500/10');
+      }, 1500);
+    }
+
+    function getCertCopyText(type) {
+      if (type === 'copy') return currentLang === 'pt' ? 'Copiar chave' : 'Copy key';
+      return currentLang === 'pt' ? 'Copiado!' : 'Copied!';
+    }
 
     function renderCerts() {
       const container = document.getElementById('certs-list');
-      container.innerHTML = certs.map((c, idx) => `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 hover:bg-white/[0.025] transition" data-cursor="card">
+      container.innerHTML = certs.map((c) => `
+        <div class="group/cert flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 hover:bg-white/[0.03] transition" data-cursor="card">
           <div class="flex items-center gap-4">
-            <div class="shrink-0 w-10 h-10 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center">
+            <div class="shrink-0 w-10 h-10 rounded-lg border border-white/[0.08] bg-white/[0.02] flex items-center justify-center transition-transform duration-200 group-hover/cert:translate-x-0.5">
               ${c.svg}
             </div>
             <div>
               <h3 class="text-sm font-medium text-zinc-100">${c.title}</h3>
-              <p class="text-xs font-mono text-zinc-500 mt-0.5">FIAP · ${c.year} · ${c.key}</p>
+              <p class="text-xs font-mono text-zinc-500 mt-0.5 break-all">FIAP · ${c.key}</p>
             </div>
           </div>
-          <div class="flex items-center gap-3 text-xs font-mono self-end sm:self-auto">
+          <div class="flex items-center gap-3 text-xs font-mono self-end sm:self-auto shrink-0">
             <button type="button" class="copy-key-btn px-2.5 py-1.5 rounded-md border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-zinc-300 transition" data-key="${c.key}" data-cursor="button">
-              ${currentLang === 'pt' ? 'Copiar chave' : 'Copy key'}
+              ${getCertCopyText('copy')}
             </button>
           </div>
         </div>
@@ -907,39 +1010,83 @@
       container.querySelectorAll('.copy-key-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           navigator.clipboard?.writeText(btn.dataset.key);
-          const old = btn.textContent;
-          btn.textContent = currentLang === 'pt' ? 'Copiado!' : 'Copied!';
-          setTimeout(() => btn.textContent = old, 1400);
+          setCopiedState(btn, getCertCopyText('copied'), getCertCopyText('copy'));
         });
       });
     }
-    renderCerts();
+
+    function syncCvLink(lang) {
+      const cvBtn = document.getElementById('cv-download-btn');
+      if (!cvBtn) return;
+      const isPt = lang === 'pt';
+      cvBtn.href = isPt ? 'cv-pt.pdf' : 'cv-en.pdf';
+      cvBtn.setAttribute('download', isPt ? 'Phietro-Solon-Oliveira-CV-PT.pdf' : 'Phietro-Solon-Oliveira-CV-EN.pdf');
+    }
 
     function applyLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-      document.getElementById('lang-toggle').textContent = lang === 'pt' ? 'EN' : 'PT';
+      currentLang = lang === 'en' ? 'en' : 'pt';
+      const dict = i18n[currentLang];
+
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+      document.getElementById('lang-toggle').textContent = currentLang === 'pt' ? 'EN' : 'PT';
+      document.getElementById('lang-toggle').setAttribute(
+        'aria-label',
+        currentLang === 'pt' ? 'Switch language to English' : 'Mudar idioma para Português'
+      );
+
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
-        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        if (dict[key]) el.textContent = dict[key];
       });
+
+      syncCvLink(currentLang);
       renderCerts();
     }
+
+    applyLanguage('pt');
 
     document.getElementById('lang-toggle').addEventListener('click', () => {
       applyLanguage(currentLang === 'pt' ? 'en' : 'pt');
     });
 
-    // Copy email
+    const cvBtn = document.getElementById('cv-download-btn');
+    cvBtn?.addEventListener('click', async (e) => {
+      const file = currentLang === 'pt' ? 'cv-pt.pdf' : 'cv-en.pdf';
+      const downloadName = currentLang === 'pt'
+        ? 'Phietro-Solon-Oliveira-CV-PT.pdf'
+        : 'Phietro-Solon-Oliveira-CV-EN.pdf';
+
+      try {
+        e.preventDefault();
+        const res = await fetch(file, { cache: 'no-store' });
+        if (!res.ok) throw new Error('CV not found');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = downloadName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch {
+        window.open(file, '_blank', 'noopener,noreferrer');
+      }
+    });
+
     document.getElementById('copy-email-btn').addEventListener('click', () => {
       navigator.clipboard?.writeText('negociosphietro@gmail.com');
+      const btn = document.getElementById('copy-email-btn');
       const label = document.getElementById('copy-email-label');
       const original = label.textContent;
       label.textContent = currentLang === 'pt' ? 'E-mail copiado!' : 'Email copied!';
-      setTimeout(() => label.textContent = original, 1600);
+      btn.classList.add('text-emerald-400', 'border-emerald-500/40', 'bg-emerald-500/10');
+      setTimeout(() => {
+        label.textContent = original;
+        btn.classList.remove('text-emerald-400', 'border-emerald-500/40', 'bg-emerald-500/10');
+      }, 1500);
     });
 
-    // Filter projects
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
@@ -954,10 +1101,10 @@
       });
     });
 
-    // Project Modal
     const modal = document.getElementById('project-modal');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const modalProgressBar = document.getElementById('modal-progress-bar');
 
     function openProjectModal(slug) {
       const p = projectDetails[slug];
@@ -976,6 +1123,11 @@
       document.getElementById('modal-copy-link').textContent = i18n[currentLang]['modal.copy'];
       document.getElementById('modal-progress-wrap').classList.toggle('hidden', !p.hasProgress);
       document.getElementById('modal-progress-label').textContent = i18n[currentLang]['p3.progressLabel'];
+
+      modalProgressBar.classList.remove('is-animated');
+      if (p.hasProgress) {
+        requestAnimationFrame(() => requestAnimationFrame(() => modalProgressBar.classList.add('is-animated')));
+      }
 
       const mediaEl = document.getElementById('modal-media');
       if (p.media) {
@@ -1008,21 +1160,17 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
     document.getElementById('modal-copy-link').addEventListener('click', (e) => {
       navigator.clipboard?.writeText(window.location.href);
-      e.target.textContent = i18n[currentLang]['modal.copied'];
-      setTimeout(() => e.target.textContent = i18n[currentLang]['modal.copy'], 1400);
+      setCopiedState(e.target, i18n[currentLang]['modal.copied'], i18n[currentLang]['modal.copy']);
     });
 
-    // Lightbox close
     document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 
-    // Open modal from deep-link hash
     if (location.hash.startsWith('#projeto-')) {
       const slug = location.hash.replace('#projeto-', '');
       if (projectDetails[slug]) setTimeout(() => openProjectModal(slug), 150);
     }
 
-    // Command Palette (⌘K)
     const cmdkModal = document.getElementById('cmdk-modal');
     const cmdkInput = document.getElementById('cmdk-input');
     const cmdkList = document.getElementById('cmdk-list');
@@ -1039,11 +1187,10 @@
 
     function renderCmdk(filter = '') {
       const f = filter.toLowerCase();
-      cmdkList.innerHTML = cmdkItems
-        .filter(i => i.label.toLowerCase().includes(f))
+      const filtered = cmdkItems.filter(i => i.label.toLowerCase().includes(f));
+      cmdkList.innerHTML = filtered
         .map((i, idx) => `<button type="button" data-idx="${idx}" class="cmdk-item w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-white/[0.08] hover:text-white transition">${i.label}</button>`)
         .join('');
-      const filtered = cmdkItems.filter(i => i.label.toLowerCase().includes(f));
       cmdkList.querySelectorAll('.cmdk-item').forEach((el, idx) => {
         el.addEventListener('click', () => { cmdkModal.classList.remove('open'); filtered[idx].action(); });
       });
@@ -1071,7 +1218,6 @@
       }
     });
 
-    // Reading progress & Scroll reveal
     const progressEl = document.getElementById('reading-progress');
     window.addEventListener('scroll', () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -1080,12 +1226,20 @@
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.progress-bar-fill').forEach(bar => bar.classList.add('is-animated'));
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Web3Forms async submit
+    const beamObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-active');
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.reveal-beam').forEach(el => beamObserver.observe(el));
+
     const contactForm = document.getElementById('contact-form');
     const contactSubmit = document.getElementById('contact-submit');
     const contactStatus = document.getElementById('contact-status');
@@ -1109,11 +1263,11 @@
           contactForm.reset();
         } else {
           contactStatus.textContent = data.message || i18n[currentLang]['form.err'];
-          contactStatus.className = 'text-xs font-mono text-center text-red-400 mt-2';
+          contactStatus.className = 'text-xs font-mono text-center text-rose-400 mt-2';
         }
       } catch {
         contactStatus.textContent = i18n[currentLang]['form.err'];
-        contactStatus.className = 'text-xs font-mono text-center text-red-400 mt-2';
+        contactStatus.className = 'text-xs font-mono text-center text-rose-400 mt-2';
       } finally {
         contactSubmit.disabled = false;
         contactSubmit.textContent = i18n[currentLang]['form.submit'];
@@ -1121,12 +1275,14 @@
       }
     });
 
-    // Interactive Desktop Mouse FX (Aura, Magnetic Ring & Canvas 2D Spark Trail)
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const aura = document.getElementById('cursor-aura');
       const ring = document.getElementById('cursor-ring');
       const canvas = document.getElementById('spark-canvas');
       const ctx = canvas.getContext('2d');
+
+      const gridCanvas = document.getElementById('hero-grid-canvas');
+      const gridCtx = gridCanvas?.getContext('2d');
 
       let mx = -200, my = -200, ax = -200, ay = -200;
       const particles = [];
@@ -1134,6 +1290,11 @@
       function resizeCanvas() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
+        if (gridCanvas && gridCanvas.parentElement) {
+          const rect = gridCanvas.parentElement.getBoundingClientRect();
+          gridCanvas.width = rect.width;
+          gridCanvas.height = rect.height;
+        }
       }
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
@@ -1163,11 +1324,47 @@
         }
       });
 
+      function drawHeroGrid() {
+        if (!gridCanvas || !gridCtx) return;
+        const rect = gridCanvas.getBoundingClientRect();
+        const localMx = mx - rect.left;
+        const localMy = my - rect.top;
+        const spacing = 34;
+        const radius = 155;
+
+        gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
+
+        for (let x = spacing * 0.5; x < gridCanvas.width; x += spacing) {
+          for (let y = spacing * 0.5; y < gridCanvas.height; y += spacing) {
+            const dx = x - localMx;
+            const dy = y - localMy;
+            const dist = Math.hypot(dx, dy);
+            let ox = x;
+            let oy = y;
+            let alpha = 0.14;
+
+            if (dist < radius && dist > 0.001) {
+              const force = (1 - dist / radius) * 6;
+              ox += (dx / dist) * force;
+              oy += (dy / dist) * force;
+              alpha = 0.14 + (1 - dist / radius) * 0.35;
+            }
+
+            gridCtx.fillStyle = `rgba(255,255,255,${alpha})`;
+            gridCtx.beginPath();
+            gridCtx.arc(ox, oy, 1.05, 0, Math.PI * 2);
+            gridCtx.fill();
+          }
+        }
+      }
+
       function animateFX() {
         ax += (mx - ax) * 0.12;
         ay += (my - ay) * 0.12;
         aura.style.left = `${ax}px`;
         aura.style.top = `${ay}px`;
+
+        drawHeroGrid();
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (let i = particles.length - 1; i >= 0; i--) {
